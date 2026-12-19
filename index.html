@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MOULYA H M | Personal Portfolio</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
+:root{--bg:#080b16;--panel:#111a2e;--panel2:#17233d;--text:#f5f7ff;--muted:#a8b2ca;--purple:#ad8cff;--cyan:#6ee7f5;--line:rgba(173,140,255,.22);--green:#7de2b8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Manrope,Arial,sans-serif;overflow-x:hidden}body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 82% 8%,rgba(109,70,200,.22),transparent 35%),radial-gradient(ellipse at 5% 60%,rgba(30,160,185,.10),transparent 30%)}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}.wrap{width:min(1120px,90%);margin:auto}
+nav{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:relative}.brand{font-weight:800;letter-spacing:.1em}.brand span{color:var(--purple)}.links{display:flex;gap:24px;color:var(--muted);font-size:12px}.links a:hover{color:var(--cyan)}.menu{display:none;background:var(--panel);border:1px solid var(--line);color:white;padding:8px 12px;border-radius:8px}
+.mono,.eyebrow{font:11px "DM Mono",monospace;letter-spacing:.13em;text-transform:uppercase;color:var(--cyan)}.eyebrow:before{content:"";display:inline-block;width:22px;height:1px;background:var(--cyan);vertical-align:middle;margin-right:9px}
+.hero{min-height:610px;display:grid;grid-template-columns:1.1fr .9fr;gap:35px;align-items:center;padding:65px 0}.hero h1{font-size:clamp(44px,6vw,75px);line-height:1.02;letter-spacing:-.06em;margin:20px 0}.grad{background:linear-gradient(100deg,var(--purple),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}.hero h2{font-size:17px;color:var(--cyan);font-weight:600}.hero p,.section-intro{color:var(--muted);font-size:14px;line-height:1.85;max-width:580px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:27px}.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 17px;border-radius:9px;border:1px solid var(--line);font-size:12px;font-weight:800;transition:.2s}.btn.primary{background:linear-gradient(100deg,#a78bfa,#67d9e9);color:#090d19;border:0}.btn:hover{transform:translateY(-3px)}.status{display:inline-flex;gap:8px;align-items:center;margin-top:27px;border:1px solid var(--line);border-radius:30px;padding:8px 11px;font-size:10px;color:#d4ddf1}.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green)}
+.orbit-wrap{height:370px;display:grid;place-items:center;position:relative}.orbit{position:absolute;width:290px;height:290px;border:1px solid rgba(173,140,255,.35);border-radius:50%;animation:spin 28s linear infinite}.orbit:before,.orbit:after{content:"";position:absolute;width:9px;height:9px;border-radius:50%;background:var(--cyan);box-shadow:0 0 18px var(--cyan)}.orbit:before{top:35px;left:40px}.orbit:after{bottom:30px;right:35px;background:var(--purple);box-shadow:0 0 18px var(--purple)}.orbit.inner{width:215px;height:215px;border-color:rgba(110,231,245,.3);animation-direction:reverse;animation-duration:19s}.core{width:160px;height:160px;border-radius:35px;background:linear-gradient(145deg,#26345a,#10182d);border:1px solid rgba(173,140,255,.55);display:grid;place-items:center;text-align:center;z-index:2;box-shadow:0 0 65px rgba(139,92,246,.23)}.core b{font-size:43px;letter-spacing:-.08em}.core small{display:block;color:var(--cyan);font:10px "DM Mono";letter-spacing:.14em}.float{position:absolute;background:#121d34;border:1px solid var(--line);padding:9px 12px;border-radius:9px;font:10px "DM Mono";color:#dce5fa}.f1{top:35px;right:0}.f2{bottom:40px;left:0}.f3{top:47%;right:-10px}
+section{padding:76px 0}.head{margin-bottom:28px}.head h2{font-size:clamp(28px,4vw,42px);letter-spacing:-.04em;margin:10px 0}.head p{max-width:650px;color:var(--muted);font-size:13px;line-height:1.8}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:15px}.card{background:linear-gradient(145deg,rgba(23,35,61,.92),rgba(14,21,39,.95));border:1px solid var(--line);border-radius:15px;padding:22px}.card p{color:var(--muted);font-size:13px;line-height:1.8}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.stat{background:rgba(5,10,22,.45);border:1px solid var(--line);border-radius:11px;padding:16px}.stat b{display:block;color:var(--purple);font-size:21px}.stat small{color:var(--muted);font-size:10px}
+.skill-layout{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:center}.nodes{display:flex;flex-wrap:wrap;gap:9px}.node{background:#121e36;border:1px solid var(--line);border-radius:30px;color:#dfe8ff;padding:10px 14px;font-size:11px}.node.active,.node:hover{border-color:var(--cyan);color:var(--cyan);background:#14283b}.skill-detail{min-height:135px}.skill-detail h3{margin:0 0 9px;color:var(--cyan)}
+.projects{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.project{min-height:220px;display:flex;flex-direction:column}.project .num{font:10px "DM Mono";color:var(--cyan)}.project h3{font-size:16px;margin:15px 0 6px}.project p{flex:1}.tags{display:flex;gap:6px;flex-wrap:wrap}.tags span{font:9px "DM Mono";padding:6px 8px;border-radius:5px;background:rgba(173,140,255,.12);color:#d0c0ff}
+
+.special-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}
+.special-node{color:var(--text);text-align:left;display:flex;flex-direction:column;gap:10px;min-height:180px;cursor:pointer;transition:.2s}
+.special-node:hover,.special-node.active{border-color:var(--cyan);transform:translateY(-3px);box-shadow:0 0 28px rgba(110,231,245,.08)}
+.special-code{font:9px "DM Mono";letter-spacing:.1em;color:var(--cyan)}
+.special-icon{font-size:25px;color:var(--purple)}
+.special-node strong{font-size:14px;line-height:1.5}
+.special-sub{font-size:11px;color:var(--muted);line-height:1.5}
+.special-detail{min-height:150px}
+.special-detail h3{color:var(--cyan);margin:10px 0}
+.special-detail p{max-width:760px}
+@media(max-width:760px){.special-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:460px){.special-grid{grid-template-columns:1fr}}
+.timeline{border-left:1px solid var(--line);margin-left:7px;padding-left:22px}.event{position:relative;padding:0 0 25px}.event:before{content:"";position:absolute;left:-28px;top:4px;width:9px;height:9px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan)}.event time{font:10px "DM Mono";color:var(--cyan)}.event h3{margin:6px 0;font-size:15px}.event p{margin:0;color:var(--muted);font-size:12px;line-height:1.7}
+.assistant{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}.chatbox{background:#0c1426;border:1px solid var(--line);border-radius:14px;padding:16px}.chatlog{min-height:110px;max-height:190px;overflow:auto;color:#dbe4fa;font-size:12px;line-height:1.7}.chatrow{display:flex;gap:7px;margin-top:12px}.chatrow input{min-width:0;flex:1;background:#17233d;border:1px solid var(--line);border-radius:8px;padding:11px;color:white}.chatrow button{background:var(--purple);border:0;border-radius:8px;padding:0 13px;font-weight:800}
+.voice-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.voice-actions .btn{background:#17233d;color:#eaf2ff;padding:9px 11px;font-size:10px}
+.voice-actions .btn:hover{border-color:var(--cyan);color:var(--cyan)}
+.voice-status{font:10px "DM Mono";color:var(--cyan);min-height:14px;margin:10px 0 0}
+.chatlog b{color:var(--cyan)}
+
+.contact{display:flex;justify-content:space-between;align-items:center;gap:20px}.contact h2{font-size:32px;margin:8px 0}.contact p{color:var(--muted);font-size:13px}footer{padding:24px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;color:var(--muted);font-size:10px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.75);display:none;place-items:center;padding:20px;z-index:10}.modal.open{display:grid}.modalbox{width:min(560px,100%);background:#111b30;border:1px solid var(--line);border-radius:16px;padding:24px}.modalbox button{float:right;background:transparent;color:white;border:0;font-size:22px}.modalbox h3{color:var(--cyan)}.modalbox p{color:var(--muted);font-size:13px;line-height:1.8}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:760px){.links{display:none;position:absolute;top:70px;left:0;right:0;background:#111a2e;padding:18px;border:1px solid var(--line);border-radius:10px;z-index:5;flex-direction:column}.links.open{display:flex}.menu{display:block}.hero{grid-template-columns:1fr;padding:55px 0 20px;gap:0}.orbit-wrap{height:300px}.orbit{width:240px;height:240px}.orbit.inner{width:185px;height:185px}.core{width:135px;height:135px}.core b{font-size:36px}.grid2,.skill-layout,.projects,.assistant{grid-template-columns:1fr}.contact,footer{align-items:flex-start;flex-direction:column}section{padding:58px 0}}
+
+/* Optional light theme */
+body.light{--bg:#f4f7ff;--panel:#ffffff;--panel2:#eaf0ff;--text:#17213a;--muted:#53617d;--line:rgba(91,75,160,.20);--purple:#7048c8;--cyan:#087f91;--green:#167c59}
+body.light:before{background:radial-gradient(ellipse at 82% 8%,rgba(173,140,255,.15),transparent 35%),radial-gradient(ellipse at 5% 60%,rgba(30,160,185,.08),transparent 30%)}
+.theme-toggle{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:999px;padding:9px 13px;font-size:12px;font-weight:800;white-space:nowrap;transition:.2s}
+.theme-toggle:hover{border-color:var(--cyan);transform:translateY(-1px)}
+@media(max-width:900px){.theme-toggle{margin-left:auto;margin-right:10px;padding:8px 10px;font-size:11px}}
+
+
+.contact{justify-content:flex-start}
+.contact-email-label{font:10px "DM Mono",monospace;letter-spacing:.16em;color:var(--cyan);margin-top:22px}
+.contact-email{font-size:clamp(16px,2.4vw,21px)!important;font-weight:800;color:var(--text)!important;overflow-wrap:anywhere;margin:5px 0 15px}
+.contact-actions{display:flex;flex-wrap:wrap;gap:10px}
+.copy-email-status{min-height:16px;font-size:11px!important;color:var(--green)!important;margin:8px 0 0}
+
+
+.profile-photo{width:142px;height:142px;object-fit:cover;object-position:center 28%;border-radius:50%;padding:4px;border:2px solid var(--cyan);box-shadow:0 0 0 6px rgba(173,140,255,.13),0 0 34px rgba(110,231,245,.22);margin:0 0 22px;display:block}
+@media(max-width:900px){.profile-photo{width:122px;height:122px;margin-bottom:18px}}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+  <a class="brand" href="#home">MOULYA H M<span>.</span></a>
+  <div class="links" id="links"><a href="#about">Identity</a><a href="#skills">Skills</a><a href="#specializations">Specializations</a><a href="#projects">Project Lab</a><a href="#journey">Journey</a><a href="#achievements">Achievements</a><a href="#assistant">Ask Me</a><a href="#contact">Contact</a></div>
+  <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light theme" title="Switch theme">☀ Light mode</button>
+  <button class="menu" id="menu">☰</button>
+</nav>
+
+<main>
+<section class="hero" id="home">
+  <div>
+    <img class="profile-photo" src="assets/asset_01.jpg" alt="Portrait of Moulya H M">
+    <div class="eyebrow">Personal intelligence portfolio · System online</div>
+    <h1>Meet my<br><span class="grad">digital identity.</span></h1>
+    <h2>MOULYA H M</h2>
+    <p>MCA student specializing in Artificial Intelligence and Machine Learning. Curious about technology, inspired by science, and working toward a future in data analytics.</p>
+    <div class="actions"><a class="btn primary" href="#projects">Explore my projects ↗</a><a class="btn" href="#about">Discover my identity</a></div>
+    <div class="status"><span class="dot"></span> LEARNING · CREATING · EVOLVING</div>
+  </div>
+  <div class="orbit-wrap"><div class="orbit"></div><div class="orbit inner"></div><div class="core"><div><b>MH.</b><small>IDENTITY CORE</small></div></div><div class="float f1">01 / SCIENCE</div><div class="float f2">02 / TECHNOLOGY</div><div class="float f3">AI + DATA</div></div>
+</section>
+
+<section id="about">
+  <div class="head"><div class="eyebrow">Module 01 · Identity core</div><h2>More than a profile.<br><span class="grad">A curious mind.</span></h2><p>My journey brings together scientific thinking, computer science and an interest in intelligent technologies. I enjoy learning by exploring ideas and building projects.</p></div>
+  <div class="grid2">
+    <div class="card"><div class="mono">PROFILE SUMMARY</div><p>I completed a BSc in Computer Science and Physics and am pursuing an MCA specializing in AI & ML at Presidency University, Bengaluru. My academic interests include data analytics, computer vision and practical technology solutions.</p></div>
+    <div class="stats"><div class="stat"><b>8.92</b><small>BSc CGPA</small></div><div class="stat"><b>AI + ML</b><small>MCA specialization</small></div><div class="stat"><b>Physics</b><small>Scientific foundation</small></div><div class="stat"><b>Data</b><small>Career direction</small></div></div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="head"><div class="eyebrow">Module 02 · Knowledge network</div><h2>Explore my <span class="grad">skill universe.</span></h2><p>Select a skill to see how it fits into my learning journey. Skill descriptions are kept honest and focused on my academic knowledge and interests.</p></div>
+  <div class="skill-layout">
+    <div class="nodes" id="nodes"></div>
+    <div class="card skill-detail" id="skillDetail"><div class="mono">SELECT A NODE</div><h3>Knowledge network</h3><p>Choose a skill on the left to explore it.</p></div>
+  </div>
+</section>
+
+
+<section id="specializations">
+  <div class="head">
+    <div class="eyebrow">Module 03 · AI specialization matrix</div>
+    <h2>Where intelligence meets <span class="grad">real-world ideas.</span></h2>
+    <p>Explore the areas I am studying, the technologies I am curious about, and how they connect to my projects and career direction.</p>
+  </div>
+  <div class="special-grid">
+    <button class="card special-node active" type="button" data-special="0">
+      <span class="special-code">01 / CORE STUDY</span>
+      <span class="special-icon">✦</span>
+      <strong>Artificial Intelligence &amp; Machine Learning</strong>
+      <span class="special-sub">My MCA specialization</span>
+    </button>
+    <button class="card special-node" type="button" data-special="1">
+      <span class="special-code">02 / TECH INTEREST</span>
+      <span class="special-icon">◉</span>
+      <strong>Computer Vision</strong>
+      <span class="special-sub">Visual intelligence &amp; image processing</span>
+    </button>
+    <button class="card special-node" type="button" data-special="2">
+      <span class="special-code">03 / CAREER DIRECTION</span>
+      <span class="special-icon">▥</span>
+      <strong>Data Analytics</strong>
+      <span class="special-sub">My career goal</span>
+    </button>
+    <button class="card special-node" type="button" data-special="3">
+      <span class="special-code">04 / EMERGING TECHNOLOGY</span>
+      <span class="special-icon">✧</span>
+      <strong>Generative AI</strong>
+      <span class="special-sub">Exploring AI-powered tools</span>
+    </button>
+  </div>
+  <div class="card special-detail" id="specialDetail" aria-live="polite">
+    <div class="mono">SELECTED SPECIALIZATION · 01</div>
+    <h3>Artificial Intelligence &amp; Machine Learning</h3>
+    <p>My current MCA specialization. I am building my understanding of intelligent systems and machine learning concepts through coursework and practical exploration.</p>
+    <div class="tags"><span>MCA · AI &amp; ML</span><span>Machine Learning</span><span>Intelligent Systems</span></div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="head"><div class="eyebrow">Module 03 · Project intelligence lab</div><h2>Ideas turned into <span class="grad">exploration.</span></h2><p>Explore three documented BSc projects and one additional Physics project entry. Open a project overview or download the report provided.</p></div>
+  <div class="projects">
+    <article class="card project"><div class="num">PROJECT 01 · ENERGY & SUSTAINABILITY</div><h3>Smart Energy Consumption Analysis Including Carbon Footprint</h3><p>Analyzes electricity usage, predicts bills using Linear Regression, classifies usage as Low, Medium or High, estimates carbon emissions, and provides energy-saving recommendations through a Flask dashboard.</p><div class="tags"><span>Python</span><span>Flask</span><span>Linear Regression</span><span>Classification</span><span>Carbon Footprint</span></div><button class="btn details" data-project="0">Explore project ↗</button> <a class="btn" href="assets/asset_02.docx" download>Download report ↓</a></article>
+    <article class="card project"><div class="num">PROJECT 02 · WEATHER & WEB DEVELOPMENT</div><h3>Weather Prediction Based on Countries</h3><p>A Flask web application that retrieves live weather details for a city or country and recommends useful essentials based on current conditions, with weather-matched animated backgrounds.</p><div class="tags"><span>Python</span><span>Flask</span><span>WeatherAPI</span><span>HTML</span><span>CSS</span><span>JavaScript</span></div><button class="btn details" data-project="1">Explore project ↗</button> <a class="btn" href="assets/asset_03.pdf" target="_blank" rel="noopener">View report ↗</a></article>
+    <article class="card project"><div class="num">PROJECT 03 · COMPUTER VISION & AUTOMATION</div><h3>Hand Gesture and Voice Control for PowerPoint Presentation</h3><p>A touchless presentation system that uses MediaPipe hand landmarks and offline Vosk voice recognition. Python, OpenCV and PyAutoGUI connect gestures and spoken commands to slide controls.</p><div class="tags"><span>Python</span><span>MediaPipe</span><span>OpenCV</span><span>Vosk</span><span>PyAutoGUI</span></div><button class="btn details" data-project="2">Explore project ↗</button> <a class="btn" href="assets/asset_04.pdf" target="_blank" rel="noopener">View report ↗</a></article>
+    <article class="card project"><div class="num">PROJECT 04 · PHYSICS & INSTRUMENTATION</div><h3>Smartphone-Based Spectrophotometer</h3><p>Design and Development of a Smartphone-Based Spectrophotometer for Food and Water Quality Analysis. This project is retained from the earlier portfolio; its report was not included in this upload.</p><div class="tags"><span>Physics</span><span>Spectrophotometry</span><span>Food & Water Quality</span></div><button class="btn details" data-project="3">Explore project ↗</button></article>
+  </div>
+</section>
+
+<section id="journey">
+  <div class="head"><div class="eyebrow">Module 04 · Evolution timeline</div><h2>My learning <span class="grad">journey.</span></h2></div>
+  <div class="timeline">
+    <div class="event"><time>2023 — 2026</time><h3>BSc · Computer Science & Physics</h3><p>Maharani Lakshmi Ammanni College for Women · CGPA 8.92</p></div>
+    <div class="event"><time>2026 — PRESENT</time><h3>MCA · Artificial Intelligence & Machine Learning</h3><p>Presidency University, Bengaluru · Continuing my learning in computing and intelligent technologies.</p></div>
+    <div class="event"><time>FUTURE MISSION</time><h3>Aspiring Data Analyst</h3><p>Building skills in data analysis, visualization and problem-solving to work toward this career goal.</p></div>
+  </div>
+</section>
+
+
+<section id="achievements">
+  <div class="head"><div class="eyebrow">Module 05 · Achievement vault</div><h2>Certificates &amp; <span class="grad">recognition.</span></h2><p>Participation, course-completion and Gen AI learning certificates. Select a certificate to view the original document.</p></div>
+  <div class="projects">
+    <article class="card project">
+      <div class="num">CONFERENCE · ORAL PRESENTATION · 9–10 APRIL 2026</div>
+      <h3>National Conference on Quantum Science, Quantum Technologies, Artificial Intelligence and Materials Science (NCQTAM-26)</h3>
+      <p>Certificate of Participation for an oral presentation titled <em>Quantum Physics and Quantum Technologies</em>, hosted by REVA University and Karnataka Physics Association, Bengaluru.</p>
+      <div class="tags"><span>Oral Presentation</span><span>Quantum Physics</span><span>REVA University</span></div>
+      <a class="btn" href="assets/asset_05.jpg" target="_blank" rel="noopener">View certificate ↗</a>
+    </article>
+    <article class="card project">
+      <div class="num">ONLINE COURSE · HP LIFE</div>
+      <h3>Strategic Planning in the AI Age</h3>
+      <p>Completed an HP LIFE course covering strategic planning, practical planning frameworks and the use of AI tools to support strategic thinking. Presented 4 September 2026.</p>
+      <div class="tags"><span>HP LIFE</span><span>AI</span><span>Strategic Planning</span></div>
+      <a class="btn" href="assets/asset_06.pdf" target="_blank" rel="noopener">View certificate ↗</a>
+    </article>
+    <article class="card project">
+      <div class="num">GEN AI · JAVASCRIPT · 2 DECEMBER 2026</div>
+      <h3>Gen AI in Code Migration and Optimization using JavaScript</h3>
+      <p>Certificate record for learning focused on generative AI in code migration and optimization using JavaScript.</p>
+      <div class="tags"><span>Generative AI</span><span>JavaScript</span><span>Code Optimization</span></div>
+      <a class="btn" href="assets/asset_07.pdf" target="_blank" rel="noopener">View certificate ↗</a>
+    </article>
+    <article class="card project">
+      <div class="num">GEN AI · GITHUB COPILOT · 2 DECEMBER 2026</div>
+      <h3>Gen AI Code Generation using GitHub Copilot with JavaScript</h3>
+      <p>Certificate record for learning about AI-assisted code generation using GitHub Copilot and JavaScript.</p>
+      <div class="tags"><span>GitHub Copilot</span><span>Generative AI</span><span>JavaScript</span></div>
+      <a class="btn" href="assets/asset_08.pdf" target="_blank" rel="noopener">View certificate ↗</a>
+    </article>
+    <article class="card project">
+      <div class="num">DATA ANALYTICS · UDEMY · 25 SEPTEMBER 2023</div>
+      <h3>Power BI Masterclass from Scratch in 90 Minutes [2023]</h3>
+      <p>Completed a Udemy course introducing Power BI.</p>
+      <div class="tags"><span>Power BI</span><span>Data Visualization</span></div>
+      <a class="btn" href="assets/asset_09.pdf" target="_blank" rel="noopener">View certificate ↗</a>
+    </article>
+    <article class="card project">
+      <div class="num">PRODUCTIVITY & DATA · UDEMY · 25 SEPTEMBER 2023</div>
+      <h3>Microsoft Excel 2023 – From Beginner to Expert in 6 Hours</h3>
+      <p>Completed a Udemy course focused on Microsoft Excel, from beginner to advanced topics as described by the course title.</p>
+      <div class="tags"><span>Microsoft Excel</span><span>Spreadsheets</span></div>
+      <a class="btn" href="assets/asset_10.pdf" target="_blank" rel="noopener">View certificate ↗</a>
+    </article>
+    <article class="card project">
+      <div class="num">QUIZ PARTICIPATION · 14 OCTOBER 2024</div>
+      <h3>India Inspires – State-Level Online Quiz Competition</h3>
+      <p>Certificate of Appreciation for participating in the state-level online quiz competition organized by Disha Bharat as part of its 20th-year celebrations.</p>
+      <div class="tags"><span>Quiz</span><span>Participation</span><span>Disha Bharat</span></div>
+      <a class="btn" href="assets/asset_11.pdf" target="_blank" rel="noopener">View certificate ↗</a>
+    </article>
+    <article class="card project">
+      <div class="num">GENERATIVE AI · NASSCOM · 13 SEPTEMBER 2025</div>
+      <h3>Generative AI Literacy</h3>
+      <p>Completed the Generative AI Literacy course aligned to competency standards developed by IT-ITeS Sector Skills Council, NASSCOM, in collaboration with industry and government.</p>
+      <div class="tags"><span>Generative AI</span><span>NASSCOM</span><span>FutureSkills Prime</span></div>
+      <a class="btn" href="assets/asset_12.pdf" target="_blank" rel="noopener">View certificate ↗</a>
+    </article>
+
+  </div>
+</section>
+
+<section id="assistant">
+  <div class="head"><div class="eyebrow">Module 06 · Digital identity assistant</div><h2>Ask about <span class="grad">Moulya.</span></h2><p>Meet my interactive portfolio guide. Ask about my education, technical interests, projects, certificates and career direction. You can type or use your microphone, and listen to the answers.</p></div>
+  <div class="assistant">
+    <div class="card"><div class="mono">DISCOVER MY PROFILE</div>
+      <p><b>Education</b><br>What is Moulya studying? What was her BSc CGPA?</p>
+      <p><b>Projects</b><br>Explain her energy project. What technologies did she use for gesture control?</p>
+      <p><b>Specializations</b><br>Why is she interested in Computer Vision? What is her career goal?</p>
+      <p><b>Achievements</b><br>Which AI certificates has she completed? Did she present at a conference?</p>
+      <p class="mono">VOICE CONTROLS</p><p>Tap the microphone to ask by voice. Use “Speak answer” to hear the latest reply. Voice features depend on browser support and microphone permission.</p>
+    </div>
+    <div class="chatbox">
+      <div class="mono">MOULYA ASSISTANT · VOICE ENABLED</div>
+      <div class="chatlog" id="chatlog" aria-live="polite">Hello! I'm Moulya's portfolio guide. Ask me about her education, skills, projects, specializations or certificates. You can type or use the microphone.</div>
+      <div class="chatrow"><input id="question" placeholder="Ask something about Moulya..." aria-label="Ask a question" /><button id="ask">Ask</button></div>
+      <div class="voice-actions">
+        <button class="btn" id="mic" type="button">🎙 Ask by voice</button>
+        <button class="btn" id="speak" type="button">🔊 Speak answer</button>
+        <button class="btn" id="stopVoice" type="button">■ Stop</button>
+      </div>
+      <p id="voiceStatus" class="voice-status" aria-live="polite">Voice assistant ready.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="card contact"><div><div class="eyebrow">Module 07 · Connection hub</div><h2>Let's connect and <span class="grad">create.</span></h2><p>Interested in learning, collaboration and new opportunities.</p><p class="contact-email-label">EMAIL ADDRESS</p><p class="contact-email" id="portfolioEmail">moulyahm128@gmail.com</p><div class="contact-actions"><a class="btn primary" href="mailto:moulyahm128@gmail.com?subject=Portfolio%20Enquiry">Email me ↗</a><button class="btn" id="copyEmail" type="button">Copy email</button></div><p id="copyEmailStatus" class="copy-email-status" aria-live="polite"></p></div></div>
+</section>
+</main>
+<footer><span>© 2026 · MOULYA H M · PERSONAL PORTFOLIO</span><span>Built with curiosity ✦</span></footer>
+</div>
+<div class="modal" id="modal"><div class="modalbox"><button id="close" aria-label="Close">×</button><div class="mono">PROJECT FILE</div><h3 id="modalTitle"></h3><p id="modalText"></p><p id="modalNote" style="font-size:11px"></p></div></div>
+<script>
+const $=s=>document.querySelector(s);
+$('#menu').addEventListener('click',()=>$('#links').classList.toggle('open'));
+document.querySelectorAll('#links a').forEach(a=>a.addEventListener('click',()=>$('#links').classList.remove('open')));
+const skillInfo={
+"Python":"A programming language I use in my academic learning and project work.",
+"Java":"Object-oriented programming concepts and application development fundamentals.",
+"C":"Programming fundamentals, logic building and problem-solving.",
+"C++":"Programming concepts and object-oriented problem-solving.",
+"HTML & CSS":"The building blocks I use to structure and style web pages.",
+"JavaScript":"Used to add interactions and dynamic behaviour to websites.",
+"DBMS":"Database concepts, SQL, keys, normalization and data organization.",
+"Artificial Intelligence":"My area of specialization and an important field I am exploring.",
+"Machine Learning":"Learning methods that help computers identify patterns from data.",
+"Computer Vision":"An area of interest involving image and visual information processing.",
+"Physics":"Scientific principles, experimentation and measurement.",
+"Data Analytics":"My career direction: understanding data and communicating useful insights."
+};
+const nodes=$('#nodes');
+Object.keys(skillInfo).forEach((s,i)=>{const b=document.createElement('button');b.className='node';b.textContent=s;b.addEventListener('click',()=>{document.querySelectorAll('.node').forEach(n=>n.classList.remove('active'));b.classList.add('active');$('#skillDetail').innerHTML='<div class="mono">KNOWLEDGE NODE '+String(i+1).padStart(2,'0')+'</div><h3>'+s+'</h3><p>'+skillInfo[s]+'</p>'});nodes.appendChild(b)});
+const projects=[
+["Smart Energy Consumption Analysis Including Carbon Footprint","Analyzes electricity consumption using historical data. The report describes Linear Regression for electricity-bill prediction, a classification model for Low/Medium/High usage, carbon-footprint calculation using an emission factor, and a Flask dashboard with future estimates and energy-saving recommendations.","Documented in the uploaded BSc project report. Team project with Chandana R G and Nithyashree B R; guide: V. Manjula."],
+["Weather Prediction Based on Countries","A Flask-based real-time weather and essentials recommendation web application. It retrieves temperature, humidity, wind speed and weather conditions through WeatherAPI, then suggests items such as umbrellas for rain or sunscreen for sunny conditions. The report also describes weather-matched animated backgrounds.","Documented in the uploaded BSc project report. Individual project by Moulya H M; guide: Ms. Meghana N."],
+["Hand Gesture and Voice Control for PowerPoint Presentation","A touchless PowerPoint controller using MediaPipe to detect hand landmarks and Vosk for offline voice commands. The report describes Python, OpenCV and PyAutoGUI, with gesture and voice controls for actions such as next, previous, start and exit. The two modules are integrated using multithreading.","Documented in the uploaded BSc project report. Team project with Chandana R G and Nithyashree B R; guide: Ms. Divya N."],
+["Smartphone-Based Spectrophotometer","Design and Development of a Smartphone-Based Spectrophotometer for Food and Water Quality Analysis.","This project title was already part of the portfolio profile. A report or supporting project files were not included in this upload."]
+]
+document.querySelectorAll('.details').forEach(btn=>btn.addEventListener('click',()=>{const p=projects[Number(btn.dataset.project)];$('#modalTitle').textContent=p[0];$('#modalText').textContent=p[1];$('#modalNote').textContent=p[2];$('#modal').classList.add('open')}));
+$('#close').addEventListener('click',()=>$('#modal').classList.remove('open'));$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')$('#modal').classList.remove('open')});
+const profileAnswers=[
+{keys:["who are you","introduce","about moulya","tell me about moulya","about her"],text:"I am Moulya H M, an MCA student specializing in Artificial Intelligence and Machine Learning at Presidency University, Bengaluru. I completed my BSc in Computer Science and Physics from Maharani Lakshmi Ammanni College for Women with a CGPA of 8.92. I am interested in AI, Computer Vision and Data Analytics, and my career goal is to become a Data Analyst."},
+{keys:["name","full name"],text:"My name is Moulya H M."},
+{keys:["study","studying","mca","specialization","college","university","education"],text:"I am pursuing an MCA with a specialization in Artificial Intelligence and Machine Learning at Presidency University, Bengaluru. I completed my BSc in Computer Science and Physics from Maharani Lakshmi Ammanni College for Women in 2026."},
+{keys:["cgpa","grade","marks","score"],text:"My BSc CGPA is 8.92."},
+{keys:["career","goal","aspire","future"],text:"My career goal is to become a Data Analyst. I am working toward building skills in data interpretation, analysis and visualization, while continuing to explore AI and Machine Learning."},
+{keys:["skill","technical","programming","languages"],text:"The skills and subjects in my learning profile include Python, Java, C, C++, HTML, CSS, JavaScript, DBMS, Operating Systems, Artificial Intelligence, Machine Learning, Computer Networks, Computer Vision and Data Analytics."},
+{keys:["energy","carbon","electricity"],text:"My Smart Energy Consumption Analysis Including Carbon Footprint project analyzes electricity consumption. The report describes Linear Regression for electricity-bill prediction, classification of usage into Low, Medium and High, carbon-footprint estimation using an emission factor, and a Flask dashboard with estimates and energy-saving recommendations."},
+{keys:["weather","climate","forecast"],text:"My Weather Prediction Based on Countries project is a Flask-based web application. According to the project report, it retrieves live temperature, humidity, wind speed and weather conditions through WeatherAPI, then recommends useful items based on the weather, such as an umbrella for rain or sunscreen for sunny conditions. It also includes weather-matched animated backgrounds."},
+{keys:["gesture","voice control","powerpoint","mediapipe","vosk"],text:"My Hand Gesture and Voice Control for PowerPoint Presentation project is a touchless presentation controller. The report describes MediaPipe for hand-landmark detection, Vosk for offline voice recognition, and Python, OpenCV and PyAutoGUI. Gesture and voice controls support actions such as next, previous, start and exit, with the modules integrated using multithreading."},
+{keys:["spectro","food","water quality"],text:"My Physics project is titled Design and Development of a Smartphone-Based Spectrophotometer for Food and Water Quality Analysis."},
+{keys:["computer vision","vision"],text:"Computer Vision is one of my technical interests. My hand gesture and voice-controlled PowerPoint project introduced me to visual hand-landmark detection using MediaPipe and image processing with OpenCV."},
+{keys:["generative ai","gen ai","github copilot","copilot"],text:"My learning certificates include Generative AI Literacy from FutureSkills Prime and NASSCOM, plus certificates related to Gen AI in Code Migration and Optimization using JavaScript and Gen AI Code Generation using GitHub Copilot with JavaScript."},
+{keys:["certificate","certificates","achievement","achievements"],text:"My uploaded certificates include Generative AI Literacy from FutureSkills Prime and NASSCOM; HP LIFE Strategic Planning in the AI Age; Gen AI in Code Migration and Optimization using JavaScript; Gen AI Code Generation using GitHub Copilot with JavaScript; Udemy Power BI Masterclass; Udemy Microsoft Excel; and participation in the India Inspires state-level online quiz. I also received a certificate for an oral presentation at the NCQTAM-26 national conference."},
+{keys:["conference","quantum","presentation"],text:"I received a certificate of participation for an oral presentation titled Quantum Physics and Quantum Technologies at the Two-day National Conference on Quantum Science, Quantum Technologies, Artificial Intelligence and Materials Science (NCQTAM-26), held at REVA University on April 9 and 10, 2026."},
+{keys:["power bi","excel"],text:"My uploaded Udemy certificates are for Power BI Masterclass from Scratch in 90 Minutes and Microsoft Excel 2023 – From Beginner to Expert in 6 Hours."},
+{keys:["email","contact","reach"],text:"You can contact me at moulyahm128@gmail.com."},
+{keys:["projects","project list","work"],text:"My listed projects are Smart Energy Consumption Analysis Including Carbon Footprint, Weather Prediction Based on Countries, Hand Gesture and Voice Control for PowerPoint Presentation, and Design and Development of a Smartphone-Based Spectrophotometer for Food and Water Quality Analysis."}
+];
+function answer(q){
+ const clean=q.toLowerCase().replace(/[’']/g,"").trim();
+ for(const item of profileAnswers){if(item.keys.some(k=>clean.includes(k)))return item.text;}
+ return "I can help with questions about Moulya's introduction, education, BSc CGPA, skills, AI and ML specialization, Computer Vision, Data Analytics goal, four projects, certificates and contact details. Try asking: “Explain the energy project” or “What certificates has she earned?”";
+}
+let latestAnswer="Hello! I'm Moulya's portfolio guide. Ask me about her education, skills, projects, specializations or certificates.";
+function addChatLine(label,message){
+ const log=$('#chatlog');
+ const line=document.createElement('p');
+ const strong=document.createElement('b');strong.textContent=label+": ";
+ line.appendChild(strong);line.appendChild(document.createTextNode(message));
+ log.appendChild(line);log.scrollTop=log.scrollHeight;
+}
+function ask(){
+ const input=$('#question'),q=input.value.trim();if(!q)return;
+ addChatLine("You",q);
+ latestAnswer=answer(q);
+ addChatLine("Assistant",latestAnswer);
+ input.value='';
+ $('#voiceStatus').textContent="Answer ready. Tap Speak answer to listen.";
+}
+$('#ask').addEventListener('click',ask);
+$('#question').addEventListener('keydown',e=>{if(e.key==='Enter')ask()});
+
+function speakLatest(){
+ if(!('speechSynthesis' in window)){ $('#voiceStatus').textContent="Text-to-speech is not supported in this browser. You can still read the answer.";return;}
+ window.speechSynthesis.cancel();
+ const utterance=new SpeechSynthesisUtterance(latestAnswer);
+ utterance.lang='en-IN';
+ utterance.rate=0.95;
+ utterance.onstart=()=>$('#voiceStatus').textContent="Speaking the latest answer…";
+ utterance.onend=()=>$('#voiceStatus').textContent="Finished speaking.";
+ utterance.onerror=()=>$('#voiceStatus').textContent="Voice playback could not start. Please try again.";
+ window.speechSynthesis.speak(utterance);
+}
+$('#speak').addEventListener('click',speakLatest);
+$('#stopVoice').addEventListener('click',()=>{
+ if('speechSynthesis' in window)window.speechSynthesis.cancel();
+ $('#voiceStatus').textContent="Voice playback stopped.";
+});
+
+const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+$('#mic').addEventListener('click',()=>{
+ if(!SpeechRecognition){$('#voiceStatus').textContent="Voice input is not supported in this browser. Try Chrome, or type your question.";return;}
+ const recognition=new SpeechRecognition();
+ recognition.lang='en-IN';
+ recognition.interimResults=false;
+ recognition.maxAlternatives=1;
+ recognition.onstart=()=>$('#voiceStatus').textContent="Listening… please speak your question.";
+ recognition.onresult=e=>{$('#question').value=e.results[0][0].transcript;$('#voiceStatus').textContent="I heard: "+e.results[0][0].transcript;ask();};
+ recognition.onerror=e=>$('#voiceStatus').textContent="Microphone issue: "+e.error+". Check browser microphone permission.";
+ recognition.onend=()=>{};
+ try{recognition.start();}catch(e){$('#voiceStatus').textContent="Microphone is already active. Please try again in a moment.";}
+});
+
+const specializations=[
+["Artificial Intelligence & Machine Learning","My current MCA specialization. I am building my understanding of intelligent systems and machine learning concepts through coursework and practical exploration.",["MCA · AI & ML","Machine Learning","Intelligent Systems"]],
+["Computer Vision","An area I am especially interested in exploring. My hand gesture and voice-controlled PowerPoint project introduced me to visual hand-landmark detection using MediaPipe and image processing with OpenCV.",["MediaPipe","OpenCV","Hand Gesture Recognition"]],
+["Data Analytics","My career direction. I am working toward stronger skills in understanding data, finding patterns, presenting insights and supporting decisions.",["Data Analysis","Data Interpretation","Visualization"]],
+["Generative AI","An emerging area I am exploring through learning and certificates related to generative AI, AI-assisted coding and code optimization.",["Generative AI Literacy","GitHub Copilot","AI-assisted Coding"]]
+];
+document.querySelectorAll(".special-node").forEach((node)=>{
+  node.addEventListener("click",()=>{
+    document.querySelectorAll(".special-node").forEach(n=>n.classList.remove("active"));
+    node.classList.add("active");
+    const item=specializations[Number(node.dataset.special)];
+    document.getElementById("specialDetail").innerHTML=
+      '<div class="mono">SELECTED SPECIALIZATION · 0'+(Number(node.dataset.special)+1)+'</div>'+
+      '<h3>'+item[0]+'</h3><p>'+item[1]+'</p>'+
+      '<div class="tags">'+item[2].map(t=>'<span>'+t+'</span>').join('')+'</div>';
+  });
+});
+
+
+// Theme switcher: remembers the visitor's choice on this device.
+const themeToggle = document.getElementById("themeToggle");
+const savedTheme = localStorage.getItem("moulyaPortfolioTheme");
+if(savedTheme === "light") document.body.classList.add("light");
+function updateThemeButton(){
+  const light = document.body.classList.contains("light");
+  themeToggle.textContent = light ? "☾ Dark mode" : "☀ Light mode";
+  themeToggle.setAttribute("aria-label", light ? "Switch to dark theme" : "Switch to light theme");
+  themeToggle.title = light ? "Switch to dark theme" : "Switch to light theme";
+}
+updateThemeButton();
+themeToggle.addEventListener("click",()=>{
+  document.body.classList.toggle("light");
+  localStorage.setItem("moulyaPortfolioTheme",document.body.classList.contains("light")?"light":"dark");
+  updateThemeButton();
+});
+
+
+// Copy the displayed portfolio email address.
+const copyEmailButton=document.getElementById("copyEmail");
+if(copyEmailButton){
+  copyEmailButton.addEventListener("click",async()=>{
+    const email=document.getElementById("portfolioEmail").textContent.trim();
+    const status=document.getElementById("copyEmailStatus");
+    try{
+      await navigator.clipboard.writeText(email);
+      status.textContent="Email address copied!";
+    }catch(error){
+      status.textContent="Please select and copy: "+email;
+    }
+  });
+}
+
+</script>
+</body>
+</html>
